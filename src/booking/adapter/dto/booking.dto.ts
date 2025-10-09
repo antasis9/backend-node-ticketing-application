@@ -8,23 +8,85 @@ export enum BookingStatus {
 }
 
 export class BookingDto {
+  /**
+   * Booking Id
+   */
   id: string;
+
+  /**
+   * User Id
+   */
   userId: string;
+
+  /**
+   * Booking status
+   */
   status: BookingStatus;
+
+  /**
+   * Booking creation date
+   */
   createdAt: Date;
+
+  /**
+   * Booking confirmation date
+   */
   confirmedAt?: Date;
+
+  /**
+   * Booking expiration date
+   */
   expiredAt?: Date;
+
+  /**
+   * Booking cancellation date
+   */
   cancelledAt?: Date;
+
+  /**
+   * Payment Id
+   */
   paymentId?: string;
+
+  /**
+   * Idempotency Id
+   */
   idempotencyId: string;
 
   items: {
+    /**
+     * Booking Item Id
+     */
     id: string;
+
+    /**
+     * Booking Id
+     */
     bookingId: string;
+
+    /**
+     * Theater Id
+     */
     theaterId: string;
+
+    /**
+     * Catalog Id
+     */
     catalogId: string;
+
+    /**
+     * Quantity
+     */
     quantity: number;
+
+    /**
+     * Price
+     */
     price: number;
+
+    /**
+     * Created At
+     */
     createdAt: Date;
   }[];
 

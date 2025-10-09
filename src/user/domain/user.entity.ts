@@ -1,8 +1,19 @@
 import { AggregateRoot } from 'src/common/domain/aggregate-root';
 
 export class UserEntity extends AggregateRoot {
+  /**
+   * User Id
+   */
   private _id: string;
+
+  /**
+   * User name
+   */
   private _name: string;
+
+  /**
+   * User creation date
+   */
   private _createdAt: Date;
 
   constructor(id: string, name: string, createdAt: Date) {

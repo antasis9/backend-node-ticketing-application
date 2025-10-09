@@ -8,11 +8,34 @@ export enum CatalogTier {
 }
 
 export class CatalogDto {
+  /**
+   * Catalog Id
+   */
   id: string;
+
+  /**
+   * Theater Id
+   */
   theaterId: string;
+
+  /**
+   * Catalog tier
+   */
   tier: CatalogTier;
+
+  /**
+   * Catalog price
+   */
   price: number;
+
+  /**
+   * Catalog inventory
+   */
   inventory: InventoryDto;
+
+  /**
+   * Catalog creation date
+   */
   createdAt: Date;
 
   static fromEntity(entity: CatalogEntity): CatalogDto {

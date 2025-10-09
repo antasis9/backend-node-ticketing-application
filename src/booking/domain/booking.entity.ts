@@ -3,30 +3,64 @@ import { BookingItemEntity } from './booking-item.entity';
 import { BookingIllegalStateError } from './error/booking-illegal-state.error';
 
 export class BookingEntity extends AggregateRoot {
+  /**
+   * Booking Id
+   */
   private _id: string;
 
+  /**
+   * User Id
+   */
   private _userId: string;
 
+  /**
+   * Booking status
+   */
   private _status: BookingStatus;
 
+  /**
+   * Booking creation date
+   */
   private _createdAt: Date;
 
+  /**
+   * Booking confirmation date
+   */
   private _confirmedAt: Date | null;
 
+  /**
+   * Booking expiration date
+   */
   private _expiredAt: Date | null;
 
+  /**
+   * Booking cancellation date
+   */
   private _cancelledAt: Date | null;
 
+  /**
+   * Payment Id
+   */
   private _paymentId: string | null;
 
+  /**
+   * Idempotency Id
+   */
   private _idempotencyId: string;
 
+  /**
+   * Booking items
+   */
   private _items: BookingItemEntity[];
 
-  // optimistic lock
-  // this version number is used to handle concurrent updates to the booking entity.
-  // however, current implementation doesn't have a use case that updates booking entity concurrently,
-  // so this is not used at the moment.
+  /**
+   * Version number
+   *
+   * optimistic lock
+   * this version number is used to handle concurrent updates to the booking entity.
+   * however, current implementation doesn't have a use case that updates booking entity concurrently,
+   * so this is not used at the moment.
+   */
   private _version: number;
 
   constructor(

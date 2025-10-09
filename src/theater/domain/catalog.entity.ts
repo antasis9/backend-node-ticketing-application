@@ -7,11 +7,34 @@ export enum CatalogTier {
 }
 
 export class CatalogEntity {
+  /**
+   * Catalog Id
+   */
   private _id: string;
+
+  /**
+   * Theater Id
+   */
   private _theaterId: string;
+
+  /**
+   * Catalog tier
+   */
   private _tier: CatalogTier;
+
+  /**
+   * Catalog price
+   */
   private _price: number;
+
+  /**
+   * Catalog inventory
+   */
   private _inventory: InventoryEntity;
+
+  /**
+   * Catalog creation date
+   */
   private _createdAt: Date;
 
   constructor(

@@ -1,12 +1,39 @@
 import { AggregateRoot } from 'src/common/domain/aggregate-root';
 
 export class PaymentEntity extends AggregateRoot {
+  /**
+   * Payment Id
+   */
   private _id: string;
+
+  /**
+   * External Payment Gateway Id
+   */
   private _externalPaymentGatewayId: string;
+
+  /**
+   * External Payment Id
+   */
   private _externalPaymentId: string;
+
+  /**
+   * Payment price
+   */
   private _price: number;
+
+  /**
+   * Payment currency
+   */
   private _currency: string;
+
+  /**
+   * Booking Id
+   */
   private _bookingId: string;
+
+  /**
+   * Payment completion date
+   */
   private _completedAt: Date;
 
   constructor(

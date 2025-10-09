@@ -3,10 +3,29 @@ import { CatalogEntity } from './catalog.entity';
 import assert from 'assert';
 
 export class TheaterEntity extends AggregateRoot {
+  /**
+   * Theater Id
+   */
   private _id: string;
+
+  /**
+   * Theater name
+   */
   private _name: string;
+
+  /**
+   * Theater location
+   */
   private _location: string;
+
+  /**
+   * Theater description
+   */
   private _description: string;
+
+  /**
+   * Theater creation date
+   */
   private _createdAt: Date;
 
   constructor(

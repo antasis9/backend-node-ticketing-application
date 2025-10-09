@@ -2,7 +2,14 @@ import assert from 'assert';
 import { InsufficientInventoryError } from './error/Insufficient-inventory.error';
 
 export class InventoryEntity {
+  /**
+   * Total inventory quantity
+   */
   private _totalQuantity: number;
+
+  /**
+   * Available inventory quantity
+   */
   private _availableQuantity: number;
 
   constructor(totalQuantity: number, availableQuantity: number) {

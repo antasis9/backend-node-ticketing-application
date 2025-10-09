@@ -1,16 +1,37 @@
 export class BookingItemEntity {
+  /**
+   * Booking Item Id
+   */
   private _id: string;
 
+  /**
+   * Booking Id
+   */
   private _bookingId: string;
 
+  /**
+   * Theater Id
+   */
   private _theaterId: string;
 
+  /**
+   * Catalog Id
+   */
   private _catalogId: string;
 
+  /**
+   * Quantity
+   */
   private _quantity: number;
 
+  /**
+   * Price
+   */
   private _price: number;
 
+  /**
+   * Created At
+   */
   private _createdAt: Date;
 
   constructor(

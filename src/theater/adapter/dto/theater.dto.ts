@@ -1,10 +1,29 @@
 import { TheaterEntity } from 'src/theater/domain/theater.entity';
 
 export class TheaterDto {
+  /**
+   * Theater Id
+   */
   id: string;
+
+  /**
+   * Theater name
+   */
   name: string;
+
+  /**
+   * Theater location
+   */
   location: string;
+
+  /**
+   * Theater description
+   */
   description: string;
+
+  /**
+   * Theater creation date
+   */
   createdAt: Date;
 
   static fromEntity(entity: TheaterEntity): TheaterDto {
