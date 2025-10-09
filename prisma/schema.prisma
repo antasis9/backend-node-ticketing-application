@@ -1,0 +1,104 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @db.VarChar(36)
+  name      String   @db.VarChar(255)
+  createdAt DateTime
+}
+
+model Theater {
+  id          String    @id @db.VarChar(36)
+  name        String    @db.VarChar(255)
+  location    String    @db.VarChar(255)
+  description String    @db.VarChar(1000)
+  createdAt   DateTime
+  Catalog     Catalog[]
+}
+
+model Catalog {
+  id                String        @id @db.VarChar(36)
+  theaterId         String
+  tier              CatalogTier
+  price             Int
+  createdAt         DateTime      @default(now())
+  totalQuantity     Int
+  availableQuantity Int
+  theater           Theater       @relation(fields: [theaterId], references: [id])
+  BookingItem       BookingItem[]
+}
+
+enum CatalogTier {
+  VIP
+  FRONT_ROW
+  GENERAL_ADMISSION
+}
+
+model Booking {
+  id            String        @id @db.VarChar(36)
+  userId        String
+  price         Int
+  status        BookingStatus
+  createdAt     DateTime      @default(now())
+  confirmedAt   DateTime?
+  failedAt      DateTime?
+  expiredAt     DateTime?
+  cancelledAt   DateTime?
+  paymentId     String?       @unique @db.VarChar(36)
+  idempotencyId String        @unique
+  version       Int
+  payment       Payment?
+  items         BookingItem[]
+}
+
+model BookingItem {
+  id        String   @id @db.VarChar(36)
+  theaterId String   @db.VarChar(36)
+  bookingId String   @db.VarChar(36)
+  catalogId String   @db.VarChar(36)
+  quantity  Int
+  price     Int
+  createdAt DateTime @default(now())
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  catalog   Catalog  @relation(fields: [catalogId], references: [id])
+
+  @@unique([bookingId, catalogId])
+  @@index([bookingId])
+  @@index([catalogId])
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  EXPIRED
+  CANCELLED
+}
+
+model Payment {
+  id                       String   @id @db.VarChar(36)
+  externalPaymentGatewayId String   @db.VarChar(255)
+  externalPaymentId        String   @db.VarChar(255)
+  price                    Int
+  currency                 String   @db.VarChar(16)
+  bookingId                String   @unique @db.VarChar(36)
+  completedAt              DateTime
+  createdAt                DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+
+  @@unique([externalPaymentGatewayId, externalPaymentId])
+}
