@@ -20,13 +20,13 @@ export class TheaterController {
     private readonly getCatalogUseCase: GetCatalogUseCase,
   ) {}
 
-  @Get('/theaters')
+  @Get('/v1/theaters')
   async getAll(): Promise<GetTheatersResponseDto> {
     const { theaters } = await this.getTheatersUseCase.execute();
     return GetTheatersResponseDto.fromEntities(theaters);
   }
 
-  @Get('/theaters/:theaterId/catalogs/:catalogId')
+  @Get('/v1/theaters/:theaterId/catalogs/:catalogId')
   async get(
     @Param('theaterId') theaterId: string,
     @Param('catalogId') catalogId: string,
@@ -42,7 +42,7 @@ export class TheaterController {
     return GetCatalogResponseDto.fromEntity(catalogEntity);
   }
 
-  @Get('/theaters/:theaterId/catalogs')
+  @Get('/v1/theaters/:theaterId/catalogs')
   async getCatalogs(
     @Param('theaterId') theaterId: string,
   ): Promise<GetCatalogsResponseDto> {

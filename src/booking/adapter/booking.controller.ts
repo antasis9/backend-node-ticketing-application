@@ -41,7 +41,7 @@ export class BookingController {
     private readonly postBookingUseCase: PostBookingUseCase,
   ) {}
 
-  @Post('/bookings')
+  @Post('/v1/bookings')
   async booking(
     @Body() createBookingRequestDto: CreateBookingRequestDto,
     @Res() response: Response,
@@ -98,7 +98,7 @@ export class BookingController {
     }
   }
 
-  @Get('/users/:userId/bookings')
+  @Get('/v1/users/:userId/bookings')
   async getBookings(
     @Param('userId') userId: string,
   ): Promise<GetBookingsResponseDto> {

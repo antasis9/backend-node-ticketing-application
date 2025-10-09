@@ -19,7 +19,7 @@ import { BookingNotFoundError } from '../domain/error/booking-not-found.error';
 import { PayRequestDto } from './dto/pay-request.dto';
 import { PayResponseDto } from './dto/pay-response.dto';
 
-@Controller('payments')
+@Controller('/v1/payments')
 export class PaymentController {
   constructor(
     private readonly getPaymentUseCase: GetPaymentUseCase,
