@@ -67,31 +67,31 @@ src/
 
 ### Swagger UI
 
-- **URL**: http://localhost:3200/docs
+- **URL**: http://localhost:3100/docs
 
 ### Main API Endpoints
 
 #### Booking
 
-- `POST /bookings`
+- `POST /v1/bookings`
   - Create a new booking
   - Returns the existing booking with `200 OK` when the provided `idempotencyId` was already used
   - Responds with `409 Conflict` for insufficient inventory and `404 Not Found` for an unknown catalog
-- `GET /users/{userId}/bookings`
+- `GET /v1/users/{userId}/bookings`
   - Retrieve every booking created by the user
 
 #### Theater
 
-- `GET /theaters`
+- `GET /v1/theaters`
   - Fetch every registered theater
-- `GET /theaters/{theaterId}/catalogs`
+- `GET /v1/theaters/{theaterId}/catalogs`
   - List the full set of catalogs (shows, seat inventories) for a theater
-- `GET /theaters/{theaterId}/catalogs/{catalogId}`
+- `GET /v1/theaters/{theaterId}/catalogs/{catalogId}`
   - Retrieve the details of a single catalog (`404 Not Found` when the catalog is missing)
 
 #### Payment
 
-- `POST /payments`
+- `POST /v1/payments`
   - Execute a payment for a booking
   - Returns the existing payment with `200 OK` when the booking was already paid
   - Responds with `400 Bad Request` for an unknown booking and `502 Bad Gateway` for upstream gateway failures
