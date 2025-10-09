@@ -68,6 +68,7 @@ src/
 ### Swagger UI
 
 - **URL**: http://localhost:3100/docs
+- To access this URL, start the server with the `docker-compose up` command.
 
 ### Main API Endpoints
 
