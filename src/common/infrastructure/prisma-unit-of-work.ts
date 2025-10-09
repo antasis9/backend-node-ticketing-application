@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma, PrismaClient } from '@prisma/client';
-import { DefaultArgs } from 'generated/prisma/runtime/library';
 import { TransactionContext, UnitOfWork } from '../application/unit-of-work';
 import { PrismaService } from './prisma-service';
+import { DefaultArgs } from '@prisma/client/runtime/binary';
 
 export type PrismaTransactionClient = Omit<
   PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
