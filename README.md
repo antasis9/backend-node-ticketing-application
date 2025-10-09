@@ -9,7 +9,7 @@ It is developed with DDD (Domain-Driven Design) with Clean Architecture.
 
 - **Framework**: NestJS 11.x
 - **Language**: TypeScript 5.x
-- **Database**: PostgreSQL 18.x
+- **Database**: PostgreSQL 18.x, Prisma ORM 6.16.x
 - **Validation**: class-validator, class-transformer
 - **Documentation**: Swagger/OpenAPI
 - **Container**: Docker & Docker Compose
