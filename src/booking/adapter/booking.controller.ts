@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   ConflictException,
   Controller,
@@ -7,12 +8,18 @@ import {
   Inject,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Res,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { DuplicatedBookingError } from 'src/booking/domain/error/duplicated-booking.error';
 import { InsufficientInventoryError } from 'src/theater/domain/error/Insufficient-inventory.error';
+import {
+  CancelBookingUseCase,
+  CancelBookingUseCaseIn,
+} from '../application/cancel-booking.use-case';
+import { BookingNotFoundError } from '../application/error/booking-not-found.error';
 import { CatalogNotFoundError } from '../application/error/catalog-not-found-error';
 import {
   GetBookingUseCase,
@@ -26,6 +33,8 @@ import {
   PostBookingUseCase,
   PostBookingUseCaseIn,
 } from '../application/post-booking.use-case';
+import { BookingIllegalStateError } from '../domain/error/booking-illegal-state.error';
+import { BookingDto } from './dto/booking.dto';
 import { CreateBookingRequestDto } from './dto/create-booking-request.dto';
 import { CreateBookingResponseDto } from './dto/create-booking-response.dto';
 import { GetBookingsResponseDto } from './dto/get-bookings-response.dto';
@@ -39,6 +48,8 @@ export class BookingController {
     private readonly getBookingsUseCase: GetBookingsUseCase,
     @Inject()
     private readonly postBookingUseCase: PostBookingUseCase,
+    @Inject()
+    private readonly cancelBookingUseCase: CancelBookingUseCase,
   ) {}
 
   @Post('/v1/bookings')
@@ -106,5 +117,28 @@ export class BookingController {
       new GetBookingsUseCaseIn(userId),
     );
     return GetBookingsResponseDto.fromEntity(bookings);
+  }
+
+  @Patch('/v1/users/:userId/bookings/:bookingId/cancel')
+  async cancelBooking(
+    @Param('userId') userId: string,
+    @Param('bookingId') bookingId: string,
+  ): Promise<BookingDto> {
+    try {
+      const { booking } = await this.cancelBookingUseCase.execute(
+        new CancelBookingUseCaseIn(bookingId, userId),
+      );
+      return BookingDto.fromEntity(booking);
+    } catch (error) {
+      if (error instanceof BookingNotFoundError) {
+        throw new NotFoundException(error.message);
+      }
+
+      if (error instanceof BookingIllegalStateError) {
+        throw new BadRequestException(error.message);
+      }
+
+      throw error;
+    }
   }
 }

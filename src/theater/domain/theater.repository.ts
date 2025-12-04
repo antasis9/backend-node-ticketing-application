@@ -19,12 +19,11 @@ export interface TheaterRepository {
   insertCatalog(catalog: CatalogEntity): Promise<CatalogEntity>;
 
   // Inventory
-  // TODO: we need to implement this method for 'cancel' functionality.
-  // increaseCatalogAvailableQuantity(
-  //   theaterId: string,
-  //   catalogId: string,
-  //   quantity: number,
-  // ): Promise<void>;
+  increaseCatalogAvailableQuantity(
+    theaterId: string,
+    catalogId: string,
+    quantity: number,
+  ): Promise<void>;
 
   decreaseCatalogAvailableQuantity(
     theaterId: string,

@@ -25,8 +25,17 @@ export class InventoryEntity {
     return this._availableQuantity;
   }
 
-  // TODO: we need to implement this method for 'cancel' functionality.
-  // public increaseAvailableQuantity(amount: number): void {}
+  public increaseAvailableQuantity(amount: number): void {
+    assert(amount >= 0, 'Amount must be non-negative');
+
+    if (this._availableQuantity + amount > this._totalQuantity) {
+      throw new Error(
+        'Available quantity cannot exceed total quantity after increase',
+      );
+    }
+
+    this._availableQuantity += amount;
+  }
 
   public decreaseAvailableQuantity(amount: number): void {
     assert(amount >= 0, 'Amount must be non-negative');

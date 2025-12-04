@@ -3,6 +3,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { PaymentModule } from 'src/payment/payment.module';
 import { TheaterModule } from 'src/theater/theater.module';
 import { BookingController } from './adapter/booking.controller';
+import { CancelBookingUseCase } from './application/cancel-booking.use-case';
 import { PaymentCreatedEventHandler } from './application/event/payment-created.event-handler';
 import { GetBookingUseCase } from './application/get-booking.use-case';
 import { GetBookingsUseCase } from './application/get-bookings.use-case';
@@ -21,6 +22,7 @@ import { BookingRepositoryFactoryImpl } from './infrastructure/booking.repositor
     GetBookingUseCase,
     GetBookingsUseCase,
     PostBookingUseCase,
+    CancelBookingUseCase,
     BookingCreator,
     PaymentCreatedEventHandler,
     {

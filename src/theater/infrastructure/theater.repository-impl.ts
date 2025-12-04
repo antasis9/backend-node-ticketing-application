@@ -87,6 +87,24 @@ export class TheaterRepositoryImpl implements TheaterRepository {
     return this.convertCatalogTo(catalog);
   }
 
+  async increaseCatalogAvailableQuantity(
+    theaterId: string,
+    catalogId: string,
+    quantity: number,
+  ): Promise<void> {
+    await this.prisma.catalog.updateMany({
+      where: {
+        id: catalogId,
+        theaterId: theaterId,
+      },
+      data: {
+        availableQuantity: {
+          increment: quantity,
+        },
+      },
+    });
+  }
+
   async decreaseCatalogAvailableQuantity(
     theaterId: string,
     catalogId: string,
